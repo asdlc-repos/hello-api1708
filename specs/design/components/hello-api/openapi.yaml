@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Hello API
+  version: 1.0.0
+  description: A simple API that responds with "Hello, World!" when called.
+
+servers:
+  - url: /
+    description: Default server
+
+paths:
+  /hello:
+    get:
+      summary: Get hello world message
+      description: Returns a simple "Hello, World!" message in JSON format.
+      operationId: getHello
+      responses:
+        '200':
+          description: Successful response with hello message
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+                    example: "Hello, World!"
+              examples:
+                helloWorld:
+                  value:
+                    message: "Hello, World!"
+
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Returns the health status of the service.
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "OK"
